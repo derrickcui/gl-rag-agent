@@ -1,0 +1,8 @@
+pydantic-settings~=2.12.0
+fastapi==0.124.0
+pydantic~=2.12.5
+typing_extensions~=4.15.0
+langgraph~=1.0.4
+httpx~=0.28.1
+contextvars!=3.14.2
+dic~=1.5.2b1
