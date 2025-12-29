@@ -15,8 +15,11 @@ from app.utility.citation_alignment import align_citations
 from app.config.log import logger
 from app.utility.citation_llm_alignment import llm_align_citations
 from app.utility.evidence_builder import build_evidence_from_citations
+from app.tools.post_llm_tool import post_llm_node
 
-
+# ⚠️ IMPORTANT:
+# RagState must be fully JSON-serializable
+# Do NOT put Pydantic models or custom classes here
 # =========================================================
 # RAG Workflow State
 # =========================================================
@@ -244,10 +247,12 @@ def build_rag_workflow():
 
     builder.add_node("retrieve", rag_retrieve_node)
     builder.add_node("generate", rag_generate_node)
+    builder.add_node("post_llm", post_llm_node)  # ⭐ 新增
 
     builder.add_edge(START, "retrieve")
     builder.add_edge("retrieve", "generate")
-    builder.add_edge("generate", END)
+    builder.add_edge("generate", "post_llm")  # ⭐ 新增
+    builder.add_edge("post_llm", END)  # ⭐ 新增
 
     return builder.compile()
 

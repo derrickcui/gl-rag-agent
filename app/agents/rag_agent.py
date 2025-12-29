@@ -33,7 +33,7 @@ class RagAgent:
         initial_state = {
             "query": req.query,
             "provider": req.provider,
-            "context": req.context,
+            "context": req.context.model_dump() if req.context else None,
 
         }
 
@@ -57,7 +57,7 @@ class RagAgent:
                 # -------------------------------
                 # 2️⃣ Generate 阶段（最终答案）
                 # -------------------------------
-                elif node == "generate":
+                elif node == "post_llm":
 
                     # 2.1 主回答（必须）
                     if "answer" in payload:

@@ -19,6 +19,7 @@ class Citation(BaseModel):
     chunk_id: str                 # 使用的 chunk id
     doc_id: Optional[str] = None  # 对应文档 doc_id（可选）
     reason: Optional[str] = None  # LLM 给出的简短说明（可选）
+    doc_title: Optional[str] = None
 
     # 对齐后的位置（可选）：answer 中该 span 的起止索引
     start: Optional[int] = None
